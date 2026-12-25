@@ -1,0 +1,37 @@
+Tools
+tools = [{}, {}, {}, .....]
+
+format for specifying tools
+{
+    "type": "function",
+    "function": {
+        "name": "function_name",
+        "description": "what it does and when to use it",
+        "parameters": {....}
+    },
+}
+
+
+parameters JSON
+"parameter": {
+    "type": "object",                                             always object at the top level
+    "properties": {  
+        "argument_name_1":{
+            "type": "string",     
+            "description": "what the argument is"
+        },
+        "argument_name_2":{
+            "type":"string",
+            "enum": ["option_a", "option_b"],                     #optional restricts to fixed choices
+            "description": "what the argument is"
+        },
+        "argument_name_3":{
+            "type":"array",
+            "items": {
+                "type": "string"                                  type of each element
+            },
+            "description": "what the argument is"
+        }
+    },
+    "required": ["argument_name_1"]                               list of mandatory arguments
+}
